@@ -15,18 +15,6 @@ without relying on external SDKs or middleware.
 
 ## Embedded and Protocol Features
 
-### Linux Low-Level Serial Communication
-- Raw UART communication using POSIX/Linux APIs
-- Manual serial port configuration using:
-  - `termios`
-  - `unistd`
-  - `fcntl`
-- Direct byte-level serial communication
-- Embedded-oriented binary-safe packet parsing
-- Real-time sensor data acquisition
-
----
-
 ## T-mini Plus Packet Structure
 
 Implementation based directly on the **YDLIDAR T-mini Plus Development Manual**.
@@ -55,10 +43,18 @@ Each sample point contains 3 bytes:
 | Si[2] | Distance Low Bits + Interference Flag |
 | Si[3] | Distance High Bits |
 
-### Intensity Extraction
-
+Intensity
 ```text
 Intensity(i) = Si[1]
+```
+Distance Extraction
+```text
+Distance(i) = (Si[3] << 6) + (Si[2] >> 2)
+```
+Intermediate Angle
+```text
+Angle(i) = (diff(Angle) / (LSN - 1)) * (i - 1) + AngleFSA
+```
 
 
 
